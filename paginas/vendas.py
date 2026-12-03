@@ -40,7 +40,7 @@ with aba_pdv:
             p_label = st.selectbox("Produto (com saldo)", list(prod_opcoes.keys()))
             p_sel = prod_opcoes[p_label]
 
-            c_qtd, c_btn = st.columns([1, 2])
+            c_qtd, c_btn = st.columns([1, 2], vertical_alignment="bottom")
             qtd_venda = c_qtd.number_input(
                 "Qtd",
                 min_value=1,
