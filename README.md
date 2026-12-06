@@ -47,3 +47,35 @@ FarmaCore/
 │   └── mer.md                        # Modelo Entidade-Relacionamento (MER)
 └── .streamlit/
     └── secrets.toml.example          # Modelo de configuração das credenciais (Supabase e Google OAuth)
+```
+
+---
+
+## Como Executar
+
+### Acesso Online
+Disponível em **[farmacore-erp.streamlit.app](https://farmacore-erp.streamlit.app)** — basta clicar em **Continuar com o Google**.
+
+### Execução Local
+**Pré-requisitos:** Python 3.11+, banco PostgreSQL (Supabase) e credenciais OAuth 2.0 (Google Cloud).
+
+1. **Clone o repositório e instale as dependências:**
+   ```bash
+   git clone [https://github.com/SEU-USUARIO/FarmaCore.git](https://github.com/SEU-USUARIO/FarmaCore.git)
+   cd FarmaCore
+   python -m venv .venv
+   source .venv/bin/activate  # No Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+2. **Crie a estrutura do banco:**
+   Execute `db/schema.sql` no SQL Editor do Supabase.
+
+3. **Configure as credenciais:**
+   Copie `.streamlit/secrets.toml.example` para `.streamlit/secrets.toml` e preencha a URI do PostgreSQL, as chaves do Google OAuth (`redirect_uri = "http://localhost:8501/oauth2callback"`) e os e-mails em `admin_emails`.
+
+4. **(Opcional) Popule dados iniciais e inicie o app:**
+   ```bash
+   python scripts/seed.py
+   streamlit run app.py
+   ```
